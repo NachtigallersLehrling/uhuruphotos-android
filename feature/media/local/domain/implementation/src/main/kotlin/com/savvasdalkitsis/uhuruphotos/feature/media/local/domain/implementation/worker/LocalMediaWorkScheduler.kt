@@ -27,6 +27,7 @@ class LocalMediaWorkScheduler @Inject constructor(
 ): LocalMediaWorkScheduler {
 
     override fun scheduleLocalMediaSyncNowIfNotRunning() {
+        return // todo: Besser an früherer Stelle abfragen ob Leserechte auf die Medien existieren
         workScheduleUseCase.scheduleNow(
             workName = LocalMediaSyncWorker.WORK_NAME,
             klass = LocalMediaSyncWorker::class,
