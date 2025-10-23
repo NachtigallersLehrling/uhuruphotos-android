@@ -40,6 +40,7 @@ import com.savvasdalkitsis.uhuruphotos.feature.lightbox.view.implementation.seam
 import com.savvasdalkitsis.uhuruphotos.feature.lightbox.view.implementation.seam.actions.UpPressed
 import kotlinx.coroutines.launch
 import me.saket.telephoto.zoomable.ZoomableState
+import java.lang.Math.max
 
 @Composable
 internal fun LightboxBackHandler(
@@ -185,7 +186,7 @@ internal fun LightboxBackHandler(
             scrollState.scrollTo(targetScroll.coerceIn(0, initialScrollOnPeek))
         } else if (peekingForZoomReset) {
             val baseTargetScale = 1f
-            val targetScale = lerp(initialScaleOnPeek, baseTargetScale, backGestureProgress)
+            val targetScale = max(baseTargetScale,lerp(initialScaleOnPeek, baseTargetScale, backGestureProgress))
             val currentActualScaleX = currentZoomableState.contentTransformation.scale.scaleX
 
             if (currentActualScaleX != targetScale.coerceIn(baseTargetScale, initialScaleOnPeek)) { // Added coerceIn here for safety
